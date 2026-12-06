@@ -5,6 +5,28 @@ LIBOPENSSL_NEEDS = [
 ]
 
 LIBOPENSSL_LICENSE = ['OpenSSL']
-LIBOPENSSL_LICENSE_FILES = ['LICENSE']
-LIBOPENSSL_SITE = 'https://www.openssl.org/source/openssl-1.1.1a.tar.gz'
-LIBOPENSSL_VERSION = '1.1.1a'
+LIBOPENSSL_LICENSE_FILES = ['LICENSE.txt']
+LIBOPENSSL_MAKE_CONFIGURE = './config'
+LIBOPENSSL_SITE = 'https://github.com/openssl/openssl/releases/download/openssl-${LIBOPENSSL_VERSION}/openssl-${LIBOPENSSL_VERSION}.tar.gz'
+LIBOPENSSL_TYPE = 'make'
+LIBOPENSSL_VERSION = '4.1.1'
+
+LIBOPENSSL_CONF_OPTS = [
+    # common paths
+    f'--libdir={PREFIX}/lib',
+    '--openssldir=/etc/ssl',
+    f'--prefix={PREFIX}',
+    # only build a static library
+    'no-dso',
+    'no-shared',
+    # miscellaneous
+    'no-tests',
+    # zlib compression/decompression support
+    'zlib',
+    f'--with-zlib-include={STAGING_INCLUDE_DIR}',
+    f'--with-zlib-lib={STAGING_LIB_DIR}',
+]
+
+LIBOPENSSL_INSTALL_OPTS = [
+    'install_sw',
+]

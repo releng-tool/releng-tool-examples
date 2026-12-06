@@ -1,21 +1,28 @@
 # SPDX-License-Identifier: 0BSD
 
 NGHTTP2_NEEDS = [
+    'libcares',
+    'libev',
     'libnghttp2',
+    'libopenssl',
+    'libzlib',
 ]
 
+NGHTTP2_GIT_SUBMODULES = True
 NGHTTP2_LICENSE = ['MIT']
 NGHTTP2_LICENSE_FILES = ['COPYING']
-NGHTTP2_REVISION = 'v1.58.0'
+NGHTTP2_REVISION = 'v${NGHTTP2_VERSION}'
 NGHTTP2_SITE = 'https://github.com/nghttp2/nghttp2.git'
 NGHTTP2_TYPE = 'cmake'
-NGHTTP2_VERSION = '1.58.0'
+NGHTTP2_VERSION = '1.71.0'
 
 NGHTTP2_CONF_DEFS = {
-    # build application (no docs/examples)
+    # build only the application
     'ENABLE_APP': 'ON',
     'ENABLE_DOC': 'OFF',
     'ENABLE_EXAMPLES': 'OFF',
+    'ENABLE_FAILMALLOC': 'OFF',
+    'ENABLE_LIB_ONLY': 'OFF',
     # no library
     'ENABLE_STATIC_LIB': 'OFF',
     'ENABLE_SHARED_LIB': 'OFF',
@@ -27,4 +34,15 @@ NGHTTP2_CONF_DEFS = {
     'WITH_MRUBY': 'OFF',
     'WITH_NEVERBLEED': 'OFF',
     'WITH_LIBBPF': 'OFF',
+    'WITH_LIBXML2': 'OFF',
+    'WITH_WOLFSSL': 'OFF',
+    # explicitly disable finding select packages which there is no option
+    'CMAKE_DISABLE_FIND_PACKAGE_Jansson': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_LibXml2': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libbrotlidec': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libbrotlienc': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libevent': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libnghttp3': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libngtcp2': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Systemd': 'TRUE',
 }

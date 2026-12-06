@@ -1,9 +1,0 @@
-# SPDX-License-Identifier: 0BSD
-
-cmd = [
-    'make',
-    'DESTDIR=' + STAGING_DIR,
-    'install_sw',
-]
-
-releng_execute(cmd)

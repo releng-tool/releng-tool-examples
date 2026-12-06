@@ -1,24 +1,19 @@
 # SPDX-License-Identifier: 0BSD
 
-LIBNGHTTP2_NEEDS = [
-    'libcares',
-    'libev',
-    'libjemalloc',
-    'libopenssl',
-    'libxml2',
-    'libzlib',
-]
-
 LIBNGHTTP2_INSTALL_TYPE = 'staging'
 LIBNGHTTP2_LICENSE = ['MIT']
 LIBNGHTTP2_LICENSE_FILES = ['COPYING']
-LIBNGHTTP2_REVISION = 'v1.58.0'
+LIBNGHTTP2_REVISION = 'v${LIBNGHTTP2_VERSION}'
 LIBNGHTTP2_SITE = 'https://github.com/nghttp2/nghttp2.git'
 LIBNGHTTP2_TYPE = 'cmake'
-LIBNGHTTP2_VERSION = '1.58.0'
+LIBNGHTTP2_VERSION = '1.71.0'
 
 LIBNGHTTP2_CONF_DEFS = {
-    # build application (no examples)
+    # build only the library
+    'ENABLE_APP': 'OFF',
+    'ENABLE_DOC': 'OFF',
+    'ENABLE_EXAMPLES': 'OFF',
+    'ENABLE_FAILMALLOC': 'OFF',
     'ENABLE_LIB_ONLY': 'ON',
     # static only library
     'ENABLE_STATIC_LIB': 'ON',
@@ -29,4 +24,19 @@ LIBNGHTTP2_CONF_DEFS = {
     'WITH_MRUBY': 'OFF',
     'WITH_NEVERBLEED': 'OFF',
     'WITH_LIBBPF': 'OFF',
+    'WITH_LIBXML2': 'OFF',
+    'WITH_WOLFSSL': 'OFF',
+    # explicitly disable finding select packages which there is no option
+    'CMAKE_DISABLE_FIND_PACKAGE_Jansson': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_LibXml2': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libbrotlidec': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libbrotlienc': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libcares': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libev': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libevent': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libnghttp3': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Libngtcp2': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_OpenSSL': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_Systemd': 'TRUE',
+    'CMAKE_DISABLE_FIND_PACKAGE_ZLIB': 'TRUE',
 }

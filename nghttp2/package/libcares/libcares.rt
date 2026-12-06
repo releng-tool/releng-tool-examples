@@ -3,9 +3,9 @@
 LIBCARES_INSTALL_TYPE = 'staging'
 LIBCARES_LICENSE = ['MIT']
 LIBCARES_LICENSE_FILES = ['LICENSE.md']
-LIBCARES_SITE = 'https://github.com/c-ares/c-ares/releases/download/cares-1_15_0/c-ares-1.15.0.tar.gz'
+LIBCARES_SITE = 'https://github.com/c-ares/c-ares/releases/download/v${LIBCARES_VERSION}/c-ares-${LIBCARES_VERSION}.tar.gz'
 LIBCARES_TYPE = 'cmake'
-LIBCARES_VERSION = '1.15.0'
+LIBCARES_VERSION = '1.34.9'
 
 LIBCARES_CONF_DEFS = {
     # static only

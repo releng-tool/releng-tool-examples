@@ -2,5 +2,14 @@
 
 LIBZLIB_LICENSE = ['Zlib']
 LIBZLIB_LICENSE_FILES = ['README']
-LIBZLIB_SITE = 'https://prdownloads.sourceforge.net/libpng/zlib-1.2.11.tar.xz?download'
-LIBZLIB_VERSION = '1.2.11'
+LIBZLIB_MAKE_CONFIGURE = './configure'
+LIBZLIB_SITE = 'https://www.zlib.net/zlib-1.4.tar.xz'
+LIBZLIB_TYPE = 'make'
+LIBZLIB_VERSION = '1.4'
+
+LIBZLIB_CONF_OPTS = [
+    # common paths
+    '--prefix=' + PREFIX,
+    # only build the static library
+    '--static',
+]
