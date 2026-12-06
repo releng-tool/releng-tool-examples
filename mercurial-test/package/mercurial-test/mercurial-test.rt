@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: 0BSD
+
+MERCURIAL_TEST_LICENSE = 'MIT'
+MERCURIAL_TEST_LICENSE_FILES = 'LICENSE'
+MERCURIAL_TEST_SITE = 'hg+https://www.mercurial-scm.org/repo/python-hglib'
+MERCURIAL_TEST_VERSION = '2.6.2'

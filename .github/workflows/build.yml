@@ -15,7 +15,7 @@ on:
           - git
           - gpsd
           - libiconv
-          - mercurial-hello
+          - mercurial-test
           - minimal
           - nghttp2
           - pacman
@@ -54,8 +54,8 @@ jobs:
             # libiconv example
             - { os: ubuntu-latest, python: "3.12", root_dir: libiconv, cache: ~/.cache/pip, action: extract }
 
-            # mercurial-hello example
-            - { os: ubuntu-latest, python: "3.12", root_dir: mercurial-hello, cache: ~/.cache/pip }
+            # mercurial-test example
+            - { os: ubuntu-latest, python: "3.12", root_dir: mercurial-test, cache: ~/.cache/pip }
 
             # pacman example
             - { os: ubuntu-latest, python: "3.12", root_dir: pacman, cache: ~/.cache/pip }
@@ -125,12 +125,12 @@ jobs:
         sudo apt-get install
         cvs
       if: matrix.os == 'ubuntu-latest' && matrix.root_dir == 'libiconv'
-    # dependencies (mercurial-hello)
-    - name: Install dependencies (mercurial-hello; ubuntu-latest)
+    # dependencies (mercurial-test)
+    - name: Install dependencies (mercurial-test; ubuntu-latest)
       run: >
         sudo apt-get install
         mercurial
-      if: matrix.os == 'ubuntu-latest' && matrix.root_dir == 'mercurial-hello'
+      if: matrix.os == 'ubuntu-latest' && matrix.root_dir == 'mercurial-test'
     # dependencies (pacman)
     - name: Install dependencies (pacman; ubuntu-latest).
       # libarchive public key
