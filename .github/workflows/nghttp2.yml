@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: nghttp2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-nghttp2:
+    name: nghttp2 ${{ '' }}
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ubuntu-latest
+      root_dir: nghttp2
