@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: 0BSD
+
 LIBNL_INSTALL_TYPE = 'staging'
 LIBNL_LICENSE = 'LGPL-2.1-or-later'
 LIBNL_LICENSE_FILES = 'COPYING'
