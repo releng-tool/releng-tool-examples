@@ -56,7 +56,7 @@ env:
 
 jobs:
   example:
-    name: ${{ inputs.os }}${{ inputs.python != '' && format('-py{0}', inputs.python) || '' }}
+    name: ${{ inputs.os }}
     runs-on: ${{ inputs.os }}
     container:
       image: ${{ inputs.img }}
@@ -64,12 +64,6 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v7
-
-    - name: Set up Python (${{ inputs.python || 'default' }})
-      if: inputs.img == ''
-      uses: actions/setup-python@v7
-      with:
-        python-version: ${{ inputs.python }}
 
     - name: Set pip cache directory
       shell: bash
@@ -82,7 +76,7 @@ jobs:
             ${{ env.PIP_CACHE_DIR }}
             ~/releng-tool-cache
             ~/releng-tool-dl
-        key: ${{ inputs.os }}-py${{ inputs.python || 'default' }}-${{ inputs.root_dir }}
+        key: ${{ inputs.os }}-${{ inputs.root_dir }}
 
     - name: Create and configure venv
       run: |
@@ -231,11 +225,11 @@ jobs:
     - name: Track SBOM information
       uses: actions/upload-artifact@v7
       with:
-        name: sbom-${{ inputs.root_dir }}-${{ inputs.os }}-py${{ inputs.python || 'default' }}
+        name: sbom-${{ inputs.root_dir }}-${{ inputs.os }}
         path: ${{ inputs.root_dir }}/output/sbom*
 
     - name: Track duration information
       uses: actions/upload-artifact@v7
       with:
-        name: durations-${{ inputs.root_dir }}-${{ inputs.os }}-py${{ inputs.python || 'default' }}
+        name: durations-${{ inputs.root_dir }}-${{ inputs.os }}
         path: ${{ inputs.root_dir }}/output/misc/durations*
