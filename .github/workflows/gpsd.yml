@@ -13,3 +13,4 @@ jobs:
     with:
       os: ubuntu-latest
       root_dir: gpsd
+      extras: py-setuptools,statistics
