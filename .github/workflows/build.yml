@@ -14,7 +14,6 @@ on:
         description: Project to run
         options:
           - ''
-          - libiconv
           - mercurial-test
           - nghttp2
           - pacman
@@ -30,9 +29,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-            # libiconv example
-            - { os: ubuntu-latest, python: "3.12", root_dir: libiconv, cache: ~/.cache/pip, action: extract }
-
             # mercurial-test example
             - { os: ubuntu-latest, python: "3.12", root_dir: mercurial-test, cache: ~/.cache/pip }
 
@@ -88,12 +84,6 @@ jobs:
         pip
         setuptools
         wheel
-    # dependencies (libiconv)
-    - name: Install dependencies (libiconv; ubuntu-latest)
-      run: >
-        sudo apt-get install
-        cvs
-      if: matrix.os == 'ubuntu-latest' && matrix.root_dir == 'libiconv'
     # dependencies (mercurial-test)
     - name: Install dependencies (mercurial-test; ubuntu-latest)
       run: >

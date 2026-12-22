@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: libiconv
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-libiconv:
+    name: libiconv ${{ '' }}
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ubuntu-latest
+      root_dir: libiconv
+      install-cvs: true
