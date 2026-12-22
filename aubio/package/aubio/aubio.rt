@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: 0BSD
+
+AUBIO_LICENSE = 'GPL-3.0-or-later'
+AUBIO_LICENSE_FILES = 'COPYING'
+AUBIO_REVISION = 'ad5cf975aed08cc4562dd008cf9f83b12b82ffb8'
+AUBIO_SITE = 'https://github.com/aubio/aubio.git'
+AUBIO_TYPE = 'waf'
