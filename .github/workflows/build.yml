@@ -14,7 +14,6 @@ on:
         description: Project to run
         options:
           - ''
-          - gpsd
           - libiconv
           - mercurial-test
           - nghttp2
@@ -31,9 +30,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-            # gpsd example
-            - { os: ubuntu-latest, python: "3.12", root_dir: gpsd, cache: ~/.cache/pip }
-
             # libiconv example
             - { os: ubuntu-latest, python: "3.12", root_dir: libiconv, cache: ~/.cache/pip, action: extract }
 
