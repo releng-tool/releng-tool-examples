@@ -101,7 +101,7 @@ jobs:
 
     # dependencies (cmake)
     - name: Install dependencies (cmake; ubuntu)
-      run: apt-get install cmake --yes
+      run: sudo apt-get install cmake --yes
       if: inputs.install-cmake && runner.os == 'linux'
     - name: Verify dependency (cmake)
       if: inputs.install-cmake
@@ -112,7 +112,7 @@ jobs:
       run: brew install cvs
       if: inputs.install-cvs && runner.os == 'macos'
     - name: Install dependencies (cvs; ubuntu)
-      run: apt-get install cvs --yes
+      run: sudo apt-get install cvs --yes
       if: inputs.install-cvs && runner.os == 'linux'
     - name: Install dependencies (cvs; windows)
       run: choco install cvs --version=1.11.22
@@ -123,7 +123,7 @@ jobs:
 
     # dependencies (gettext)
     - name: Install dependencies (gettext; ubuntu)
-      run: apt-get install gettext --yes
+      run: sudo apt-get install gettext --yes
       if: inputs.install-gettext && runner.os == 'linux'
 
     # dependencies (mercurial)
@@ -131,7 +131,7 @@ jobs:
       run: brew install mercurial
       if: inputs.install-mercurial && runner.os == 'macos'
     - name: Install dependencies (mercurial; ubuntu)
-      run: apt-get install mercurial --yes
+      run: sudo apt-get install mercurial --yes
       if: inputs.install-mercurial && runner.os == 'linux'
     - name: Install dependencies (mercurial; windows)
       run: |
@@ -147,7 +147,7 @@ jobs:
       run: brew install ninja
       if: inputs.install-ninja && runner.os == 'macos'
     - name: Install dependencies (ninja; ubuntu)
-      run: apt-get install ninja-build --yes
+      run: sudo apt-get install ninja-build --yes
       if: inputs.install-ninja && runner.os == 'linux'
     - name: Install dependencies (ninja; windows)
       run: choco install ninja
@@ -174,7 +174,7 @@ jobs:
 
     # dependencies (wayland)
     - name: Install dependencies (wayland; ubuntu)
-      run: apt-get install libwayland-dev --yes
+      run: sudo apt-get install libwayland-dev --yes
       if: inputs.install-wayland && runner.os == 'linux'
 
     # dependencies (xmake)
@@ -182,7 +182,7 @@ jobs:
       run: brew install xmake
       if: inputs.install-xmake && runner.os == 'macos'
     - name: Install dependencies (xmake; ubuntu)
-      run: apt-get install xmake --yes
+      run: sudo apt-get install xmake --yes
       if: inputs.install-xmake && runner.os == 'linux'
     - name: Install dependencies (xmake; windows)
       run: |
