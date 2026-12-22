@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: 0BSD
+
+NORM_GIT_SUBMODULES = True
+NORM_LICENSE = 'LicenseRef-NRL-Code-5520'
+NORM_LICENSE_FILES = 'LICENSE'
+NORM_REVISION = 'v${NORM_VERSION}'
+NORM_SITE = 'https://github.com/USNavalResearchLaboratory/norm.git'
+NORM_TYPE = 'waf'
+NORM_VERSION = '1.5.9'
+NORM_WAF_NOINSTALL = True
