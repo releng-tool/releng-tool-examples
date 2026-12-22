@@ -52,6 +52,11 @@ on:
         type: boolean
         default: false
 
+      # other special options
+      gpg-keys:
+        type: string
+        default: ''
+
 env:
   PIP_DISABLE_PIP_VERSION_CHECK: 1
   PIP_ROOT_USER_ACTION: ignore
