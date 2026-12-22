@@ -1,0 +1,241 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: releng-tool Example
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
+      img:
+        type: string
+      python:
+        type: string
+      root_dir:
+        required: true
+        type: string
+      action:
+        type: string
+        default: ''
+
+      # library/tool dependency configurations
+      install-cmake:
+        type: boolean
+        default: false
+      install-cvs:
+        type: boolean
+        default: false
+      install-gettext:
+        type: boolean
+        default: false
+      install-mercurial:
+        type: boolean
+        default: false
+      install-ninja:
+        type: boolean
+        default: false
+      install-rust:
+        type: boolean
+        default: false
+      install-waf:
+        type: boolean
+        default: false
+      install-wayland:
+        type: boolean
+        default: false
+      install-xmake:
+        type: boolean
+        default: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  PIP_ROOT_USER_ACTION: ignore
+  RELENG_PRINT_VERSIONS_AT_END: 1
+
+jobs:
+  example:
+    name: ${{ inputs.os }}${{ inputs.python != '' && format('-py{0}', inputs.python) || '' }}
+    runs-on: ${{ inputs.os }}
+    container:
+      image: ${{ inputs.img }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Set up Python (${{ inputs.python || 'default' }})
+      if: ${{ inputs.img == '' }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python }}
+
+    - name: Set pip cache directory
+      shell: bash
+      run: echo "PIP_CACHE_DIR=${{ inputs.img != '' && '/tmp/pip-cache' || format('{0}/pip-cache', runner.temp) }}" >>"$GITHUB_ENV"
+
+    - name: Cache
+      uses: actions/cache@v6
+      with:
+        path: |
+            ${{ env.PIP_CACHE_DIR }}
+            ~/releng-tool-cache
+            ~/releng-tool-dl
+        key: ${{ inputs.os }}-py${{ inputs.python || 'default' }}-${{ inputs.root_dir }}
+
+    - name: Create and configure venv
+      run: |
+            python -m venv .venv
+                if [ "$RUNNER_OS" == "Windows" ]; then
+                echo "$PWD/.venv/Scripts" >>$GITHUB_PATH
+            else
+                echo "$PWD/.venv/bin" >>$GITHUB_PATH
+            fi
+      shell: bash
+
+    # dependencies (platform update)
+    - name: Install dependencies (apt-sync; ubuntu)
+      run: apt-get update
+      if: runner.os == 'linux'
+
+    # dependencies (cmake)
+    - name: Install dependencies (cmake; ubuntu)
+      run: apt-get install cmake --yes
+      if: inputs.install-cmake && runner.os == 'linux'
+    - name: Verify dependency (cmake)
+      if: inputs.install-cmake
+      run: cmake --version
+
+    # dependencies (cvs)
+    - name: Install dependencies (cvs; macos)
+      run: brew install cvs
+      if: inputs.install-cvs && runner.os == 'macos'
+    - name: Install dependencies (cvs; ubuntu)
+      run: apt-get install cvs --yes
+      if: inputs.install-cvs && runner.os == 'linux'
+    - name: Install dependencies (cvs; windows)
+      run: choco install cvs --version=1.11.22
+      if: inputs.install-cvs && runner.os == 'windows'
+    - name: Verify dependency (cvs)
+      if: inputs.install-cvs
+      run: cvs --version
+
+    # dependencies (gettext)
+    - name: Install dependencies (gettext; ubuntu)
+      run: apt-get install gettext --yes
+      if: inputs.install-gettext && runner.os == 'linux'
+
+    # dependencies (mercurial)
+    - name: Install dependencies (mercurial; macos)
+      run: brew install mercurial
+      if: inputs.install-mercurial && runner.os == 'macos'
+    - name: Install dependencies (mercurial; ubuntu)
+      run: apt-get install mercurial --yes
+      if: inputs.install-mercurial && runner.os == 'linux'
+    - name: Install dependencies (mercurial; windows)
+      run: |
+        choco install hg
+        echo "C:\Program Files\Mercurial\" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      if: inputs.install-mercurial && runner.os == 'windows'
+    - name: Verify dependency (mercurial)
+      if: inputs.install-mercurial
+      run: hg --version
+
+    # dependencies (ninja; for Meson)
+    - name: Install dependencies (ninja; macos)
+      run: brew install ninja
+      if: inputs.install-ninja && runner.os == 'macos'
+    - name: Install dependencies (ninja; ubuntu)
+      run: apt-get install ninja-build --yes
+      if: inputs.install-ninja && runner.os == 'linux'
+    - name: Install dependencies (ninja; windows)
+      run: choco install ninja
+      if: inputs.install-ninja && runner.os == 'windows'
+    - name: Verify dependency (ninja)
+      if: inputs.install-ninja
+      run: ninja --version
+
+    # dependencies (rust; for Cargo)
+    - name: Install dependencies (rust)
+      if: inputs.install-rust
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+    - name: Verify dependency (cargo)
+      if: inputs.install-rust
+      run: cargo --version
+
+    # dependencies (waf)
+    - name: Install dependencies (waf; ubuntu)
+      run: ./.github/workflows/setup-waf.sh
+      if: inputs.install-waf && runner.os == 'linux'
+    - name: Verify dependency (waf)
+      if: inputs.install-waf && runner.os == 'linux'
+      run: waf --version
+
+    # dependencies (wayland)
+    - name: Install dependencies (wayland; ubuntu)
+      run: apt-get install libwayland-dev --yes
+      if: inputs.install-wayland && runner.os == 'linux'
+
+    # dependencies (xmake)
+    - name: Install dependencies (xmake; macos)
+      run: brew install xmake
+      if: inputs.install-xmake && runner.os == 'macos'
+    - name: Install dependencies (xmake; ubuntu)
+      run: apt-get install xmake --yes
+      if: inputs.install-xmake && runner.os == 'linux'
+    - name: Install dependencies (xmake; windows)
+      run: |
+        choco install xmake
+        echo "C:\Program Files\xmake\" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      if: inputs.install-xmake && runner.os == 'windows'
+    - name: Verify dependency (xmake)
+      env:
+        XMAKE_ROOT: y
+      if: inputs.install-xmake
+      run: xmake --version
+
+    # install releng-tool
+    - name: Install releng-tool
+      run: >
+        pip install
+        "releng-tool[all]@git+https://github.com/releng-tool/releng-tool.git"
+
+    # output state information and run test
+    - name: State information
+      run: |
+        python --version
+        env | sort
+
+    - name: Build test
+      run: >
+        releng-tool
+        --root-dir ${{ inputs.root_dir }}
+        --cache-dir ~/releng-tool-cache
+        --dl-dir ~/releng-tool-dl
+        --debug
+        ${{ inputs.action }}
+
+    - name: Dump of output
+      run: |
+        find ${{ inputs.root_dir }}/output/target 2>/dev/null || true
+        find ${{ inputs.root_dir }}/output/images 2>/dev/null || true
+      if: runner.os != 'windows'
+
+    - name: Dump of output
+      run: |
+        Get-ChildItem ${{ inputs.root_dir }}/output/target -recurse | foreach fullname
+        Get-ChildItem ${{ inputs.root_dir }}/output/images -recurse | foreach fullname
+      if: runner.os == 'windows'
+
+    - name: Track SBOM information
+      uses: actions/upload-artifact@v7
+      with:
+        name: sbom-${{ inputs.root_dir }}-${{ inputs.os }}-py${{ inputs.python || 'default' }}
+        path: ${{ inputs.root_dir }}/output/sbom*
+
+    - name: Track duration information
+      uses: actions/upload-artifact@v7
+      with:
+        name: durations-${{ inputs.root_dir }}-${{ inputs.os }}-py${{ inputs.python || 'default' }}
+        path: ${{ inputs.root_dir }}/output/misc/durations*
