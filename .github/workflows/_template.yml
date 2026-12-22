@@ -19,6 +19,9 @@ on:
       action:
         type: string
         default: ''
+      extras:
+        default: 'statistics'
+        type: string
 
       # library/tool dependency configurations
       install-cmake:
@@ -193,7 +196,7 @@ jobs:
     - name: Install releng-tool
       run: >
         pip install
-        "releng-tool[all]@git+https://github.com/releng-tool/releng-tool.git"
+        "releng-tool[${{ inputs.extras }}]@git+https://github.com/releng-tool/releng-tool.git"
 
     # output state information and run test
     - name: State information
