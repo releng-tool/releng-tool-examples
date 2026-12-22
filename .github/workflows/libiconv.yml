@@ -14,4 +14,3 @@ jobs:
       os: ubuntu-latest
       root_dir: libiconv
       install-cvs: true
-      install-gettext: true
