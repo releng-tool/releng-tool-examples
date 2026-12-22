@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: pacman
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-pacman:
+    name: pacman ${{ '' }}
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ubuntu-latest
+      root_dir: pacman
+      install-ninja: true
+      extras: meson,statistics
