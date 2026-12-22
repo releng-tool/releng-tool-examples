@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: 0BSD
+
+WORDPRESS_LICENSE = 'GPL-2.0-or-later'
+WORDPRESS_LICENSE_FILES = 'license.txt'
+WORDPRESS_REVISION = 'HEAD'
+WORDPRESS_SITE = 'svn+https://core.svn.wordpress.org/tags/${WORDPRESS_VERSION}'
+WORDPRESS_VERSION = '6.9.1'
