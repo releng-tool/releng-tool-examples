@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: 0BSD
+
+# location of the toolchain to use
+MY_TOOLCHAIN_ROOT = Path('/opt/aarch64--glibc--stable-2026.08-1')
+MY_TOOLCHAIN_SYSROOT = MY_TOOLCHAIN_ROOT / 'aarch64-buildroot-linux-gnu/sysroot'
+
+releng_config(
+    environment={
+        # configure compiler/linker options
+        'CARGO_BUILD_TARGET': 'aarch64-unknown-linux-gnu',
+        'CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER': 
+            f'{MY_TOOLCHAIN_ROOT}/bin/aarch64-linux-gcc',
+        'CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS':
+            f'-C link-arg=--sysroot={MY_TOOLCHAIN_SYSROOT}',
+    },
+    packages=[
+        'es-spdx-check-sha256',
+    ],
+)
