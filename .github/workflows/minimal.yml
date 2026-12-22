@@ -13,11 +13,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os:  ubuntu-latest, img: "python:3.11-slim" }
-          - { os:  ubuntu-latest, img: "python:3.12-slim" }
-          - { os:  ubuntu-latest, img: "python:3.13-slim" }
-          - { os:  ubuntu-latest, img: "python:3.14-slim" }
-          - { os:  ubuntu-latest, img: "python:3.15-slim" }
+          - { os:  ubuntu-latest, img: "python:3.11" }
+          - { os:  ubuntu-latest, img: "python:3.12" }
+          - { os:  ubuntu-latest, img: "python:3.13" }
+          - { os:  ubuntu-latest, img: "python:3.14" }
+          - { os:  ubuntu-latest, img: "python:3.15" }
           - { os:   macos-latest }
           - { os: windows-latest }
     uses: ./.github/workflows/_template.yml
