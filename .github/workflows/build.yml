@@ -17,7 +17,6 @@ on:
           - gpsd
           - libiconv
           - mercurial-test
-          - minimal
           - nghttp2
           - pacman
           - vulkan-samples
@@ -32,17 +31,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-            # minimal examples on each python interpreter
-            - { os: ubuntu-latest, img: "python:3.11", python: "3.11", root_dir: minimal, cache: ~/.cache/pip }
-            - { os: ubuntu-latest, img: "python:3.12", python: "3.12", root_dir: minimal, cache: ~/.cache/pip }
-            - { os: ubuntu-latest, img: "python:3.13", python: "3.13", root_dir: minimal, cache: ~/.cache/pip }
-            - { os: ubuntu-latest, img: "python:3.14", python: "3.14", root_dir: minimal, cache: ~/.cache/pip }
-            - { os: ubuntu-latest, img: "python:3.15", python: "3.15", root_dir: minimal, cache: ~/.cache/pip }
-
-            # minimal examples on additional operating systems
-            - { os:   macos-latest, python: "3.12", root_dir: minimal, cache: ~/Library/Caches/pip }
-            - { os: windows-latest, python: "3.12", root_dir: minimal, cache: ~\AppData\Local\pip\Cache }
-
             # gpsd example
             - { os: ubuntu-latest, python: "3.12", root_dir: gpsd, cache: ~/.cache/pip }
 

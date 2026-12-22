@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: Minimal
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-minimal:
+    name: Minimal ${{ '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os:  ubuntu-latest, img: "python:3.11-slim" }
+          - { os:  ubuntu-latest, img: "python:3.12-slim" }
+          - { os:  ubuntu-latest, img: "python:3.13-slim" }
+          - { os:  ubuntu-latest, img: "python:3.14-slim" }
+          - { os:  ubuntu-latest, img: "python:3.15-slim" }
+          - { os:   macos-latest }
+          - { os: windows-latest }
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ${{ matrix.os }}
+      img: ${{ matrix.img }}
+      root_dir: minimal
