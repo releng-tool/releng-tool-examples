@@ -96,8 +96,8 @@ jobs:
 
     # dependencies (platform update)
     - name: Install dependencies (apt-sync; ubuntu)
-      run: apt-get update
-      if: runner.os == 'linux'
+      run: sudo apt-get update
+      if: inputs.img == '' && runner.os == 'Linux'
 
     # dependencies (cmake)
     - name: Install dependencies (cmake; ubuntu)
