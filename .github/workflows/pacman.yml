@@ -15,3 +15,5 @@ jobs:
       root_dir: pacman
       install-ninja: true
       extras: meson,statistics
+      gpg-keys: |
+        DB2C7CF1B4C265FAEF56E3FC5848A18B8F14184B

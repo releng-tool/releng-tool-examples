@@ -91,6 +91,17 @@ jobs:
             fi
       shell: bash
 
+    - name: Import GPG keys
+      shell: bash
+      if: inputs.gpg-keys != ''
+      env:
+        GPG_KEYS: ${{ inputs.gpg-keys }}
+      run: |
+        read -r -a keys <<< "$(echo "$GPG_KEYS" | tr ',\n' ' ')"
+        if [ ${#keys[@]} -gt 0 ]; then
+          gpg --batch --keyserver hkps://keyserver.ubuntu.com --recv-keys "${keys[@]}"
+        fi
+
     # dependencies (platform update)
     - name: Install dependencies (apt-sync; ubuntu)
       run: sudo apt-get update
