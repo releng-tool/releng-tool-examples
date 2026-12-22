@@ -14,7 +14,6 @@ on:
         description: Project to run
         options:
           - ''
-          - mercurial-test
           - nghttp2
           - pacman
           - vulkan-samples
@@ -29,9 +28,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-            # mercurial-test example
-            - { os: ubuntu-latest, python: "3.12", root_dir: mercurial-test, cache: ~/.cache/pip }
-
             # pacman example
             - { os: ubuntu-latest, python: "3.12", root_dir: pacman, cache: ~/.cache/pip }
 
@@ -84,12 +80,6 @@ jobs:
         pip
         setuptools
         wheel
-    # dependencies (mercurial-test)
-    - name: Install dependencies (mercurial-test; ubuntu-latest)
-      run: >
-        sudo apt-get install
-        mercurial
-      if: matrix.os == 'ubuntu-latest' && matrix.root_dir == 'mercurial-test'
     # dependencies (pacman)
     - name: Install dependencies (pacman; ubuntu-latest).
       # libarchive public key

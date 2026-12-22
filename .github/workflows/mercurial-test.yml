@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: Mercurial Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-mercurial-test:
+    name: Mercurial Test ${{ '' }}
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ubuntu-latest
+      root_dir: mercurial-test
+      install-mercurial: true
