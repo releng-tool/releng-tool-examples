@@ -14,7 +14,6 @@ on:
         description: Project to run
         options:
           - ''
-          - git
           - gpsd
           - libiconv
           - mercurial-test
@@ -43,9 +42,6 @@ jobs:
             # minimal examples on additional operating systems
             - { os:   macos-latest, python: "3.12", root_dir: minimal, cache: ~/Library/Caches/pip }
             - { os: windows-latest, python: "3.12", root_dir: minimal, cache: ~\AppData\Local\pip\Cache }
-
-            # git example
-            - { os: ubuntu-latest, python: "3.12", root_dir: git, cache: ~/.cache/pip }
 
             # gpsd example
             - { os: ubuntu-latest, python: "3.12", root_dir: gpsd, cache: ~/.cache/pip }
@@ -108,12 +104,6 @@ jobs:
         pip
         setuptools
         wheel
-    # dependencies (git)
-    - name: Install dependencies (git; ubuntu-latest)
-      run: >
-        sudo apt-get install
-        gettext
-      if: matrix.os == 'ubuntu-latest' && matrix.root_dir == 'git'
     # dependencies (libiconv)
     - name: Install dependencies (libiconv; ubuntu-latest)
       run: >

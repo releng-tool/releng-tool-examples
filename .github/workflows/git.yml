@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: Git
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-git:
+    name: Git ${{ '' }}
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ubuntu-latest
+      root_dir: git
+      install-gettext: true
