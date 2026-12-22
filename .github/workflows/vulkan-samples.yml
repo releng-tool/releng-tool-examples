@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: Vulkan Samples
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-vulkan-samples:
+    name: Vulkan Samples ${{ '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os:  ubuntu-latest }
+          - { os: windows-latest }
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ${{ matrix.os }}
+      root_dir: vulkan-samples
+      install-wayland: true
