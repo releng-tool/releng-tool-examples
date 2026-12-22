@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: Cargo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  example-cargo:
+    name: Cargo ${{ '' }}
+    strategy:
+      matrix:
+        include:
+          - { os:  ubuntu-latest }
+          - { os:   macos-latest }
+          - { os: windows-latest }
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ${{ matrix.os }}
+      root_dir: cargo
+      install-rust: true
