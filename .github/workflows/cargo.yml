@@ -10,6 +10,7 @@ jobs:
   example-cargo:
     name: Cargo ${{ '' }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os:  ubuntu-latest }
