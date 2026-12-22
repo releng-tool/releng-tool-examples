@@ -24,9 +24,6 @@ on:
         type: string
 
       # library/tool dependency configurations
-      install-autoconf:
-        type: boolean
-        default: false
       install-cmake:
         type: boolean
         default: false
@@ -98,14 +95,6 @@ jobs:
     - name: Install dependencies (apt-sync; ubuntu)
       run: sudo apt-get update
       if: inputs.img == '' && runner.os == 'Linux'
-
-    # dependencies (autoconf)
-    - name: Install dependencies (autoconf; ubuntu)
-      run: sudo apt-get install autoconf --yes
-      if: inputs.install-autoconf && runner.os == 'linux'
-    - name: Verify dependency (autoconf)
-      if: inputs.install-autoconf
-      run: autoconf --version
 
     # dependencies (cmake)
     - name: Install dependencies (cmake; ubuntu)

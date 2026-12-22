@@ -13,5 +13,4 @@ jobs:
     with:
       os: ubuntu-latest
       root_dir: libiconv
-      install-autoconf: true
       install-cvs: true
