@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: 0BSD
+
+LORE_HELLO_REVISION = 'release-1.0.0'
+LORE_HELLO_SITE = 'lore://127.0.0.1:41337/my-project'

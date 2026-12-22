@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: 0BSD
+
+services:
+  lore-server:
+    build: .
+    ports:
+      - "41337:41337/tcp"
+      - "41337:41337/udp"
+      - "41339:41339/tcp"
