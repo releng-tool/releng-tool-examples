@@ -175,7 +175,7 @@ jobs:
     - name: Dump of output
       run: |
         Get-ChildItem ${{ matrix.root_dir }}/output/target -recurse | foreach fullname
-        Get-ChildItem ${{ matrix.root_dir }}/output/target -recurse | foreach fullname
+        Get-ChildItem ${{ matrix.root_dir }}/output/images -recurse | foreach fullname
       if: matrix.os == 'windows-latest'
 
     - name: Track SBOM information
