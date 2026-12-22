@@ -1,0 +1,30 @@
+NCURSES_INSTALL_TYPE = 'staging'
+NCURSES_LICENSE = 'X11'
+NCURSES_LICENSE_FILES = 'COPYING'
+NCURSES_SITE = 'https://ftp.gnu.org/gnu/ncurses/ncurses-${NCURSES_VERSION}.tar.gz'
+NCURSES_TYPE = 'autotools'
+NCURSES_VERSION = '6.6'
+
+NCURSES_CONF_ENV = MY_TOOLCHAIN_CONF_ENV
+NCURSES_CONF_DEFS = MY_TOOLCHAIN_CONF_DEFS
+
+NCURSES_CONF_OPTS = [
+    # static lib
+    '--with-normal',
+    '--without-shared',
+    # disable features that are not required
+    '--disable-db-install',
+    '--without-ada',
+    '--without-curses-h',
+    '--without-cxx',
+    '--without-cxx-binding',
+    '--without-debug',
+    '--without-gpm',
+    '--without-manpages',
+    '--without-progs',
+    '--without-sysmouse',
+    '--without-tack',
+    '--without-tclib',
+    '--without-termlib',
+    '--without-tests',
+]

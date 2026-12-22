@@ -1,0 +1,25 @@
+HTOP_NEEDS = [
+    'libnl',
+    'ncurses',
+]
+
+HTOP_LICENSE = 'GPL-2.0-or-later'
+HTOP_LICENSE_FILES = 'COPYING'
+HTOP_SITE = 'https://github.com/htop-dev/htop/releases/download/${HTOP_VERSION}/htop-${HTOP_VERSION}.tar.xz'
+HTOP_TYPE = 'autotools'
+HTOP_VERSION = '3.5.3'
+
+HTOP_CONF_ENV = MY_TOOLCHAIN_CONF_ENV
+HTOP_CONF_DEFS = MY_TOOLCHAIN_CONF_DEFS
+
+HTOP_CONF_OPTS = [
+    # disable features that are not required
+    '--disable-capabilities',
+    '--disable-dependency-tracking',
+    '--disable-hwloc',
+    '--disable-openvz',
+    '--disable-pcp',
+    '--disable-sensors',
+    '--disable-unicode',
+    '--disable-vserver',
+]
