@@ -3,7 +3,7 @@
 > [!TIP]
 > For tutorials on using releng-tool, please see:
 >
-> releng-tool — Tutorials
+> releng-tool — Tutorials \
 > https://docs.releng.io/getting-started/tutorials/
 
 This repository holds a series of examples projects to help with the
