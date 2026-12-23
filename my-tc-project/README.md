@@ -1,5 +1,4 @@
-releng-tool example - my-tc-project
-===================================
+# "my-tc-project" Example
 
 Testing project to preforms the tutorial:
 

@@ -1,6 +1,8 @@
-# lore-hello
+# "lore-hello" Example
 
-Use of a LORE VCS site.
+Example project to help verify the ability to:
+
+- Clone sources from a [Lore][lore] VCS.
 
 ## Notables
 
@@ -23,3 +25,6 @@ When done:
 ```shell
 docker compose down
 ```
+
+
+[lore]: https://lore.org/
