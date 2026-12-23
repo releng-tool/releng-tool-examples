@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+#
+# This is a helper script used to lint the contents of this repository.
+
+set -e
+
+# releng-tool lint all projects
+for file in **/releng-tool.rt; do
+    [ -e "$file" ] || continue
+
+    project_root="${file%/*}"
+    project_name="${project_root##*/}"
+
+    echo "Linting project: $project_name"
+    PYTHONPATH=../releng-tool python -m \
+        releng-tool --root-dir "$project_root" lint
+done
+
+# spdx license check
+es-spdx-check
