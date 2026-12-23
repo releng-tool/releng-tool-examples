@@ -4,6 +4,7 @@
 name: gpsd
 
 on:
+  workflow_call:
   workflow_dispatch:
 
 jobs:

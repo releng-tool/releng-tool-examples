@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: All
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cargo:
+    uses: ./.github/workflows/cargo.yml
+  git:
+    uses: ./.github/workflows/git.yml
+  gpsd:
+    uses: ./.github/workflows/gpsd.yml
+  libiconv:
+    uses: ./.github/workflows/libiconv.yml
+  mercurial-test:
+    uses: ./.github/workflows/mercurial-test.yml
+  minimal:
+    uses: ./.github/workflows/minimal.yml
+  nghttp2:
+    uses: ./.github/workflows/nghttp2.yml
+  pacman:
+    uses: ./.github/workflows/pacman.yml
+  vulkan-samples:
+    uses: ./.github/workflows/vulkan-samples.yml

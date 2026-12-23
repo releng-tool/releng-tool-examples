@@ -4,6 +4,7 @@
 name: Vulkan Samples
 
 on:
+  workflow_call:
   workflow_dispatch:
 
 jobs:
