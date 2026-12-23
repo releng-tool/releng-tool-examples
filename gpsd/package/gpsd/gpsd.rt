@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-GPSD_DEPENDENCIES = [
+GPSD_NEEDS = [
     'scons',
 ]
 

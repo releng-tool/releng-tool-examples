@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-PACMAN_DEPENDENCIES = [
+PACMAN_NEEDS = [
     'libarchive',
     'libopenssl',
 ]
