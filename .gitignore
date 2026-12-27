@@ -1,5 +1,5 @@
 # releng-tool
-/cache/
-/dl/
-/output/
+cache/
+dl/
+output/
 .releng-flag-*
