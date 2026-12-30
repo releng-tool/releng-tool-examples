@@ -7,6 +7,7 @@ Example project using [nghttp2][nghttp2] to help verify the ability to:
 - Build [Make][make]-based packages.
 - Clone sources from a [Git][git] VCS.
 - Fetch package sources from a URL.
+- Use of Git submodules
 
 
 [autotools]: https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html
