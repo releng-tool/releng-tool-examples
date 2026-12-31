@@ -42,7 +42,7 @@ on:
       install-rust:
         type: boolean
         default: false
-      inputs.install-rust-nightly:
+      install-rust-nightly:
         type: boolean
         default: false
       install-waf:
