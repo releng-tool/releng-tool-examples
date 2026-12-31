@@ -10,7 +10,7 @@ LIBC_LICENSE_FILES = [
     'LICENSE-APACHE',
     'LICENSE-MIT',
 ]
-LIBC_SITE = 'git@github.com:rust-lang/libc.git'
+LIBC_SITE = 'https://github.com/rust-lang/libc.git'
 LIBC_TYPE = 'cargo'
 LIBC_VERSION = '0.2.192'
 

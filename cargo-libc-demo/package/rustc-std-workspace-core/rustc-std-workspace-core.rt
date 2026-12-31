@@ -7,7 +7,7 @@ RUSTC_STD_WORKSPACE_CORE_LICENSE_FILES = [
     'LICENSE-APACHE',
     'LICENSE-MIT',
 ]
-RUSTC_STD_WORKSPACE_CORE_SITE = 'git@github.com:rust-lang/rust.git'
+RUSTC_STD_WORKSPACE_CORE_SITE = 'https://github.com/rust-lang/rust.git'
 RUSTC_STD_WORKSPACE_CORE_TYPE = 'cargo'
 RUSTC_STD_WORKSPACE_CORE_VERSION = '1.101.0'
 RUSTC_STD_WORKSPACE_CORE_BUILD_SUBDIR = 'src/rustc-std-workspace/rustc-std-workspace-core'
