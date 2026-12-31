@@ -242,8 +242,12 @@ jobs:
 
     - name: Dump of output
       run: |
-        Get-ChildItem ${{ inputs.root_dir }}/output/target -recurse | foreach fullname
-        Get-ChildItem ${{ inputs.root_dir }}/output/images -recurse | foreach fullname
+        if (Test-Path ${{ inputs.root_dir }}/output/target) {
+          Get-ChildItem ${{ inputs.root_dir }}/output/target -recurse | foreach fullname
+        }
+        if (Test-Path ${{ inputs.root_dir }}/output/images) {
+          Get-ChildItem ${{ inputs.root_dir }}/output/images -recurse | foreach fullname
+        }
       if: runner.os == 'windows'
 
     - name: Track SBOM information
