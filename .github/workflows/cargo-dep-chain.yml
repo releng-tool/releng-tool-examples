@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Copyright releng-tool
 
-name: Cargo
+name: Cargo Dependency Chain
 
 on:
   workflow_call:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   example-cargo:
-    name: Cargo ${{ '' }}
+    name: Cargo Dependency Chain ${{ '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,5 +20,5 @@ jobs:
     uses: ./.github/workflows/_template.yml
     with:
       os: ${{ matrix.os }}
-      root_dir: cargo
+      root_dir: cargo-dep-chain
       install-rust: true

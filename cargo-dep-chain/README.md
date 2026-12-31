@@ -1,4 +1,4 @@
-# "Cargo" Example
+# "Cargo Dependency Chain" Example
 
 Example project to help verify the ability to:
 

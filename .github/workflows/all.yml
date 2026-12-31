@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  cargo:
-    uses: ./.github/workflows/cargo.yml
+  cargo-dep-chain:
+    uses: ./.github/workflows/cargo-dep-chain.yml
   git:
     uses: ./.github/workflows/git.yml
   gpsd:
