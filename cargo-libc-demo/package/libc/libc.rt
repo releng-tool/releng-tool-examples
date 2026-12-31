@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: 0BSD
+
+LIBC_NEEDS = [
+    'rustc-std-workspace-core',
+]
+
+LIBC_CARGO_NOINSTALL = True
+LIBC_LICENSE = 'Apache-2.0 OR MIT'
+LIBC_LICENSE_FILES = [
+    'LICENSE-APACHE',
+    'LICENSE-MIT',
+]
+LIBC_SITE = 'git@github.com:rust-lang/libc.git'
+LIBC_TYPE = 'cargo'
+LIBC_VERSION = '0.2.192'
+
+LIBC_BUILD_OPTS = [
+    '--no-default-features',
+    '--features', 'rustc-dep-of-std',
+]

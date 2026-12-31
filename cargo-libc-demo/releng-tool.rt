@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: 0BSD
+
+releng_config(
+    default_cargo_rust_toolchain='nightly',
+    packages=[
+        'demo',
+    ],
+)

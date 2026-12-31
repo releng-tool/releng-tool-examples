@@ -1,0 +1,29 @@
+From 8657d326abe11bfc4d49298ba6c8ab2a34e82c3d Mon Sep 17 00:00:00 2001
+From: James Knight <git@jdknight.me>
+Date: Thu, 31 Dec 2026 08:33:58 -0500
+Subject: [PATCH] example patching cargo's libc
+
+A simple source tweak to test patching on a Cargo package. This adds a
+call which will attempt to utilize in another package.
+
+Signed-off-by: James Knight <git@jdknight.me>
+---
+ src/lib.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/lib.rs b/src/lib.rs
+index 8ac68cbfb7f85e2e8ca745c865a25fe68e744861..94331f95a81fcb7d534402eb261c07a24caa7228 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -367,3 +367,8 @@ cfg_if! {
+         // non-supported targets: empty...
+     }
+ }
++
++// patch testing with a dummy call
++pub fn my_custom_patch(x: i32) -> i32 {
++    x + 40
++}
+-- 
+2.52.0.windows.1
+

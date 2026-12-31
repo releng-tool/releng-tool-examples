@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: 0BSD
+
+DEMO_NEEDS = [
+    'libc',
+]
+
+DEMO_SITE = 'local'
+DEMO_TYPE = 'cargo'

@@ -9,6 +9,8 @@ on:
 jobs:
   cargo-dep-chain:
     uses: ./.github/workflows/cargo-dep-chain.yml
+  cargo-libc-demo:
+    uses: ./.github/workflows/cargo-libc-demo.yml
   git:
     uses: ./.github/workflows/git.yml
   gpsd:

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright releng-tool
+
+name: Cargo libc Demo
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  example-cargo:
+    name: Cargo libc Demo ${{ '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os:  ubuntu-latest }
+          - { os:   macos-latest }
+          - { os: windows-latest }
+    uses: ./.github/workflows/_template.yml
+    with:
+      os: ${{ matrix.os }}
+      root_dir: cargo-libc-demo
+      install-rust: true
+      install-rust-nightly: true

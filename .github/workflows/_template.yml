@@ -42,6 +42,9 @@ on:
       install-rust:
         type: boolean
         default: false
+      inputs.install-rust-nightly:
+        type: boolean
+        default: false
       install-waf:
         type: boolean
         default: false
@@ -173,6 +176,8 @@ jobs:
     - name: Install dependencies (rust)
       if: inputs.install-rust
       uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: ${{ inputs.install-rust-nightly && 'nightly, stable' || 'stable' }}
     - name: Verify dependency (cargo)
       if: inputs.install-rust
       run: cargo --version
